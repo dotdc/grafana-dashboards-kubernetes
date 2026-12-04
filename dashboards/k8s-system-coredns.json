@@ -1242,7 +1242,7 @@
           },
           "exemplar": true,
           "expr": "sum(rate(coredns_cache_hits_total{instance=~\"$instance\", cluster=~\"$cluster\", job=~\"$job\"}[$__rate_interval]))\n/\n(\n  sum(rate(coredns_cache_hits_total{instance=~\"$instance\", cluster=~\"$cluster\", job=~\"$job\"}[$__rate_interval]))\n  +\n  sum(rate(coredns_cache_misses_total{instance=~\"$instance\", cluster=~\"$cluster\", job=~\"$job\"}[$__rate_interval]))\n) * 100",
-          "interval": "",
+          "interval": "$resolution",
           "legendFormat": "Hit Rate",
           "refId": "A"
         }
@@ -1336,7 +1336,7 @@
           },
           "exemplar": true,
           "expr": "histogram_quantile(0.99, sum by (le) (rate(coredns_proxy_request_duration_seconds_bucket{proxy_name=\"forward\", cluster=~\"$cluster\", job=~\"$job\"}[$__rate_interval])))",
-          "interval": "",
+          "interval": "$resolution",
           "legendFormat": "p99",
           "refId": "A"
         },
@@ -1347,7 +1347,7 @@
           },
           "exemplar": true,
           "expr": "histogram_quantile(0.50, sum by (le) (rate(coredns_proxy_request_duration_seconds_bucket{proxy_name=\"forward\", cluster=~\"$cluster\", job=~\"$job\"}[$__rate_interval])))",
-          "interval": "",
+          "interval": "$resolution",
           "legendFormat": "p50",
           "refId": "B"
         }
@@ -1398,7 +1398,7 @@
           "color": "rgba(255,0,255,0.7)"
         },
         "filterValues": {
-          "le": 1e-09
+          "le": 1e-9
         },
         "legend": {
           "show": true
@@ -1478,7 +1478,7 @@
           "color": "rgba(255,0,255,0.7)"
         },
         "filterValues": {
-          "le": 1e-09
+          "le": 1e-9
         },
         "legend": {
           "show": true
@@ -1558,7 +1558,7 @@
           "color": "rgba(255,0,255,0.7)"
         },
         "filterValues": {
-          "le": 1e-09
+          "le": 1e-9
         },
         "legend": {
           "show": true
