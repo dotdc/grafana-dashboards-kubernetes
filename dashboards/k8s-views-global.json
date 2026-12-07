@@ -2199,7 +2199,7 @@
           },
           "editorMode": "code",
           "exemplar": true,
-          "expr": "sum(increase(container_oom_events_total{cluster=\"$cluster\"}[$__rate_interval])) by (namespace) > 0",
+          "expr": "sum by (namespace) (increase(kube_pod_container_status_restarts_total{cluster=\"$cluster\"}[$__rate_interval]) and on (namespace, pod, container) kube_pod_container_status_last_terminated_reason{reason=\"OOMKilled\", cluster=\"$cluster\"} == 1) > 0",
           "interval": "",
           "legendFormat": "{{ namespace }}",
           "range": true,
