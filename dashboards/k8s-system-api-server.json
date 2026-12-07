@@ -800,7 +800,7 @@
             "uid": "${datasource}"
           },
           "exemplar": true,
-          "expr": "histogram_quantile(0.99, sum by (verb, le) (rate(apiserver_request_duration_seconds_bucket{cluster=~\"$cluster\", job=~\"$job\"}[$__rate_interval])))",
+          "expr": "histogram_quantile(0.99, sum by (verb, le) (rate(apiserver_request_duration_seconds_bucket{cluster=~\"$cluster\", job=~\"$job\", verb!~\"WATCH|CONNECT\"}[$__rate_interval])))",
           "interval": "$resolution",
           "legendFormat": "p99 {{ verb }}",
           "refId": "A"
@@ -894,7 +894,7 @@
             "uid": "${datasource}"
           },
           "exemplar": true,
-          "expr": "histogram_quantile(0.99, sum by (resource, le) (rate(apiserver_request_duration_seconds_bucket{cluster=~\"$cluster\", job=~\"$job\"}[$__rate_interval])))",
+          "expr": "histogram_quantile(0.99, sum by (resource, le) (rate(apiserver_request_duration_seconds_bucket{cluster=~\"$cluster\", job=~\"$job\", verb!~\"WATCH|CONNECT\"}[$__rate_interval])))",
           "interval": "$resolution",
           "legendFormat": "p99 {{ resource }}",
           "refId": "A"
